@@ -14,13 +14,13 @@ resource "aws_iam_role" "sagemaker_execution_role" {
   })
 }
 
-# Policy AWS gérée — couvre tout SageMaker sans surprises
+# AWS managed policy: covers everything SageMaker needs
 resource "aws_iam_role_policy_attachment" "sagemaker_full_access" {
   role       = aws_iam_role.sagemaker_execution_role.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonSageMakerFullAccess"
 }
 
-# Policy custom — accès à tes buckets S3 spécifiques
+# Custom policy: access to the S3 buckets of this project
 resource "aws_iam_role_policy" "sagemaker_s3_policy" {
   name = "fraudit-sagemaker-s3-access"
   role = aws_iam_role.sagemaker_execution_role.id

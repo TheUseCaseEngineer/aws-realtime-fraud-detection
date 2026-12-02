@@ -1,4 +1,4 @@
-# =================== Rôle Lambda (Chalice) =====================
+# =================== Lambda role (Chalice) =====================
 resource "aws_iam_role" "chalice_lambda_exec_role" {
     name = "ml-inference-api-lambda-exec-role"
     assume_role_policy = jsonencode({
@@ -50,13 +50,13 @@ resource "aws_iam_role" "glue-role" {
     assume_role_policy = data.aws_iam_policy_document.glue_assume_role_policy_document.json
 }
 
-# Politique AWS managée pour Glue
+# AWS managed policy for Glue
 resource "aws_iam_role_policy_attachment" "glue_service_role" {
     role       = aws_iam_role.glue-role.name
     policy_arn = "arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole"
 }
 
-# Politique personnalisée pour vos ressources
+# Custom policy for the resources of this project
 data "aws_iam_policy_document" "glue_role_policy_document" {
     statement {
         sid     = "S3Access"

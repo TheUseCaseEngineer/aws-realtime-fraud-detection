@@ -25,7 +25,7 @@ def predict():
     data_payload = event.get('data')
 
     if not metadata or not data_payload:
-        raise BadRequestError("Requête invalide : champ 'metadata' ou 'data' manquant.")
+        raise BadRequestError("Invalid request: the 'metadata' or 'data' field is missing.")
 
     anomaly = get_anomaly_prediction(data_payload)
     fraud = get_fraud_prediction(data_payload)
