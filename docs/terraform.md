@@ -53,17 +53,11 @@ terraform apply -var-file=dev.tfvars
   - sagemaker_root_volume_size (default 20)
   - sagemaker_subnet_id (optional)
   - sagemaker_security_group_ids (optional)
-  - sagemaker_lifecycle_startup_content (optional bash script)
+  - sagemaker_lifecycle_startup_content (any non-empty value creates the lifecycle configuration that copies the notebooks from S3 when the instance starts; `make sagemaker.sync` relies on it)
 
-Example dev.tfvars:
-```hcl
-aws_region            = "eu-west-1"
-kinesis_stream_name   = "fraud-predictions-stream"
-kinesis_shard_count   = 4
-postgres_user         = "postgres_user"
-postgres_password     = "postgres_password"
-postgres_db           = "fraudit_postgres_db"
-postgres_port         = 5432
+`dev.tfvars` is ignored by git. Create it from the example, then set your own `postgres_password`:
+```bash
+cp devops/infra/dev/dev.tfvars.example devops/infra/dev/dev.tfvars
 ```
 
 ## Useful outputs (after apply)

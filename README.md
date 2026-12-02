@@ -105,29 +105,42 @@ make setup
 # 2. Configure AWS credentials
 aws configure
 
-# 3. Provision infrastructure on AWS
+# 3. Create your local configuration files (all three are gitignored)
+cp .env.example .env
+cp app/api/.chalice/config.example.json app/api/.chalice/config.json
+cp devops/infra/dev/dev.tfvars.example devops/infra/dev/dev.tfvars
+#    then set your own postgres_password in dev.tfvars
+#    and the same value as POSTGRES_PASSWORD in .env
+
+# 4. Provision infrastructure on AWS
 make tf.init
 make tf.plan
 make tf.apply
 
-# 4. Sync the .env file with Terraform outputs (buckets, RDS, Kinesis…)
+# 5. Sync the .env file with Terraform outputs (buckets, RDS, Kinesis…)
 make env.sync
 
-# 5. Get the dataset locally and push it to S3
+# 6. Get the dataset locally and push it to S3
 make data.download   # Kaggle → ./dataset/creditcard.csv
 make data.upload     # ./dataset/ → s3://$SPARK_DATA_BUCKET/dataset/
 
-# 6. Train & deploy SageMaker endpoints
+# 7. Train & deploy SageMaker endpoints
 make sagemaker.sync  # uploads notebooks; open Jupyter to run them
 
-# 7. Deploy the inference API (Chalice → Lambda + API Gateway)
+# 8. Deploy the inference API (Chalice → Lambda + API Gateway)
 make chalice.deploy
 
-# 8. Build the Spark wheel and upload Glue artifacts
+# 9. Build the Spark wheel and upload Glue artifacts
 make glue.deploy
 
-# 9. Start the dashboard
+# 10. Start the streaming job (or start it from the AWS Glue console)
+aws glue start-job-run --job-name fraudit-streaming-job
+
+# 11. Start the dashboard
 make compose.up      # http://localhost:8501
+
+# 12. Send simulated transactions to the API (keeps running, Ctrl+C to stop)
+make data.generate
 ```
 
 > **All-in-one shortcut**: once Terraform variables and Chalice config are set, `make deploy` chains `tf.apply → env.sync → chalice.deploy → glue.deploy → sagemaker.sync`.
@@ -191,7 +204,9 @@ Workflow:
 2. `make sagemaker.sync` — uploads the notebooks and (re)starts the SageMaker
    notebook instance; a lifecycle hook syncs them on boot.
 3. Open Jupyter, run the training notebooks, deploy the endpoints. Their names
-   are referenced by the Chalice API.
+   are referenced by the Chalice API. Run the cells in order and stop at the
+   **Clean up** heading of each notebook: the cells under it delete the
+   endpoints the API calls, so do not use *Run All*.
 
 ---
 
@@ -299,9 +314,17 @@ make lint    # pylint (non-blocking)
 
 ## Clean up
 
+Everything deployed above is billed for as long as it runs. Before destroying
+the stack:
+
+1. Stop the Glue job run (AWS Glue console).
+2. Delete the two SageMaker endpoints: run the cells under **Clean up** in each
+   notebook, or delete them from the SageMaker console. The notebooks created
+   them, not Terraform, so `make tf.destroy` does not remove them.
+
 ```bash
 make chalice.delete   # remove the Lambda + API Gateway
-make tf.destroy       # tear down all AWS resources
+make tf.destroy       # tear down the resources created by Terraform
 make clean            # remove build artifacts & caches locally
 ```
 
@@ -314,6 +337,8 @@ make clean            # remove build artifacts & caches locally
 | `ModuleNotFoundError: fraudit` | Run `make setup` (or `pip install -e .`) inside the venv |
 | `aws: error: argument command: Invalid choice` | Make sure you are using AWS CLI v2 |
 | Kaggle 403 / 401 on `make data.download` | Place a valid `~/.kaggle/kaggle.json` (chmod 600) or set `KAGGLE_USERNAME` / `KAGGLE_KEY` in `.env` |
+| `BucketAlreadyExists` on `make tf.apply` | S3 bucket names are global and this stack builds them from the region only. Rename the three buckets in `devops/infra/dev/s3.tf`, then set the new data bucket as `s3_bucket` in the *Set up environment* cell of the notebooks |
+| A notebook cannot download `dataset/creditcard.csv` | Run `make data.upload` first. Outside `eu-west-1`, set `s3_bucket` in the *Set up environment* cell to your data bucket (`SPARK_DATA_BUCKET` in `.env`) |
 | Kinesis connector not found | Set `KINESIS_CONNECTOR_PATH` to the JAR path |
 | API 4xx/5xx during traffic generation | Check `CHALICE_API_URL`, lower `PARALLEL_INVOCATION` |
 | Large file rejected by GitHub | `dataset/creditcard.csv` is gitignored — never commit it |
