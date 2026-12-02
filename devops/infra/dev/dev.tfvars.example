@@ -1,0 +1,25 @@
+# Example Terraform variables for the dev stack.
+# Copy this file to dev.tfvars (ignored by git) and adjust the values:
+#   cp devops/infra/dev/dev.tfvars.example devops/infra/dev/dev.tfvars
+# Every variable is declared in variables.tf.
+
+aws_region = "eu-west-1"
+
+kinesis_stream_name = "fraud-predictions-stream"
+kinesis_shard_count = 4
+
+# Keep these three in line with POSTGRES_USER, POSTGRES_PASSWORD and POSTGRES_DB in .env
+postgres_user     = "postgres_user"
+postgres_password = "postgres_password" # CHANGE ME before apply: this dev database accepts connections from the internet
+postgres_db       = "fraudit_postgres_db"
+postgres_port     = 5432
+
+sagemaker_notebook_name          = "fraudit-notebook"
+sagemaker_notebook_instance_type = "ml.t3.medium"
+sagemaker_root_volume_size       = 5
+sagemaker_subnet_id              = "" # keep empty for no VPC attachment in dev
+sagemaker_security_group_ids     = [] # list of security group IDs if attaching to a VPC
+
+# Any non-empty value creates the lifecycle configuration that copies the notebooks
+# from S3 to the instance each time it starts. 'make sagemaker.sync' relies on it.
+sagemaker_lifecycle_startup_content = "enabled"
