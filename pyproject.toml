@@ -47,7 +47,8 @@ scripts = [
     "numpy",
     "scipy",
     "scikit-learn",
-    "python-dotenv"
+    "python-dotenv",
+    "kaggle"
 ]
 
 # All dependencies combined
@@ -62,7 +63,10 @@ all = [
     "numpy",
     "scipy",
     "scikit-learn",
-    "python-dotenv"
+    "python-dotenv",
+    # Tools called by the Make targets: data.download (kaggle), glue.deploy (build)
+    "kaggle",
+    "build"
 ]
 
 
