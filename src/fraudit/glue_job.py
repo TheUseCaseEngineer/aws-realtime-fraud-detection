@@ -174,7 +174,7 @@ def main():
         .format("aws-kinesis")
         .option("kinesis.streamName", args["kinesis_stream"])
         .option("kinesis.region", args["aws_region"])
-        .option("kinesis.startingposition", "TRIM_HORIZON")  # Start from the latest data
+        .option("kinesis.startingposition", "TRIM_HORIZON")  # Start from the oldest record still in the stream
         .option("kinesis.endpointUrl", f"https://kinesis.{args['aws_region']}.amazonaws.com")
         .load()
     )
