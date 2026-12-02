@@ -1,5 +1,5 @@
 output "lambda_exec_role_arn" {
-    description = "ARN du rôle IAM utilisé par Chalice pour Lambda"
+    description = "ARN of the IAM role used by Chalice for Lambda"
     value       = aws_iam_role.chalice_lambda_exec_role.arn
 }
 
@@ -12,12 +12,12 @@ output "kinesis_stream_arn" {
 }
 
 output "rds_postgres_endpoint" {
-    description = "Endpoint (host) de l'instance RDS PostgreSQL"
+    description = "Endpoint (host) of the RDS PostgreSQL instance"
     value       = aws_db_instance.fraudit_postgres.address
 }
 
 output "rds_postgres_port" {
-    description = "Port de l'instance RDS PostgreSQL"
+    description = "Port of the RDS PostgreSQL instance"
     value       = aws_db_instance.fraudit_postgres.port
 }
 

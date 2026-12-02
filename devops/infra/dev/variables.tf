@@ -5,26 +5,26 @@ variable "aws_region" {
 }
 
 variable "postgres_user" {
-    description = "Nom d'utilisateur PostgreSQL"
+    description = "PostgreSQL user name"
     type        = string
     default     = "postgres_user"
 }
 
 variable "postgres_password" {
-    description = "Mot de passe PostgreSQL"
+    description = "PostgreSQL password"
     type        = string
     default     = "postgres_password" # change password before deploying
     # sensitive = true
 }
 
 variable "postgres_db" {
-    description = "Nom de la base PostgreSQL"
+    description = "PostgreSQL database name"
     type        = string
     default     = "fraudit_postgres_db"
 }
 
 variable "postgres_port" {
-    description = "Port PostgreSQL"
+    description = "PostgreSQL port"
     type        = number
     default     = 5432
 }
@@ -107,7 +107,7 @@ variable "sagemaker_security_group_ids" {
 }
 
 variable "sagemaker_lifecycle_startup_content" {
-    description = "Lifecycle configuration script content (optional)"
+    description = "Set to any non-empty value to create the lifecycle configuration that copies the notebooks from S3 when the instance starts"
     type        = string
     default     = "" # Leave empty for no lifecycle configuration
 }

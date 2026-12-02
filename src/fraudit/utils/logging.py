@@ -4,7 +4,7 @@ import logging
 
 def get_logger(name: str = "fraudit"):
     """
-    Configure et retourne un logger standardisé.
+    Configure and return a standard logger.
     """
     logger = logging.getLogger(name)
     logger.setLevel(logging.INFO)
@@ -17,7 +17,7 @@ def get_logger(name: str = "fraudit"):
     formatter = logging.Formatter('[%(asctime)s] [%(levelname)s] %(message)s', datefmt='%Y-%m-%d %H:%M:%S')
     ch.setFormatter(formatter)
 
-    # Eviter les handlers multiples si déjà configuré
+    # Avoid adding a second handler when the logger is already configured
     if not logger.handlers:
         logger.addHandler(ch)
 

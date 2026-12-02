@@ -1,6 +1,6 @@
 # resource "aws_secretsmanager_secret" "rds_credentials" {
 #     name        = "fraudit-postgres-credentials-"
-#     description = "Credentials PostgreSQL pour Glue"
+#     description = "PostgreSQL credentials for Glue"
 # }
 
 # resource "aws_secretsmanager_secret_version" "rds_credentials_version" {

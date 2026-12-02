@@ -7,7 +7,7 @@ load_dotenv()
 
 KINESIS_STREAM = os.environ.get("KINESIS_STREAM")
 AWS_REGION = os.environ.get("AWS_REGION")
-SECRET_ID = os.environ.get("SECRETS_MANAGER_ID")  # Optionnel, utilisé en prod
+SECRET_ID = os.environ.get("SECRETS_MANAGER_ID")  # Optional, used in production
 KINESIS_ENDPOINT = f"https://kinesis.{AWS_REGION}.amazonaws.com"
 
 AWS_ID_ACCESS_KEY = os.environ.get("AWS_ID_ACCESS_KEY")
