@@ -5,6 +5,8 @@
 End-to-end, production-style streaming pipeline that scores card transactions
 in real time on AWS — from data ingestion to model serving and live dashboard.
 
+**Video:** [watch on YouTube](https://www.youtube.com/watch?v=ox2etbr8wEU) &nbsp;·&nbsp; **Written case study:** [theusecaseengineer.com](https://www.theusecaseengineer.com/use-cases/real-time-fraud-detection-aws) &nbsp;·&nbsp; **Channel:** [The Use Case Engineer](https://www.youtube.com/@TheUseCaseEngineer)
+
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![AWS](https://img.shields.io/badge/AWS-Cloud-FF9900?logo=amazon-aws&logoColor=white)](https://aws.amazon.com/)
 [![Terraform](https://img.shields.io/badge/IaC-Terraform-7B42BC?logo=terraform&logoColor=white)](https://www.terraform.io/)
