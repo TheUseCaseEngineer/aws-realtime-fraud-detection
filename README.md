@@ -347,6 +347,40 @@ make clean            # remove build artifacts & caches locally
 
 ---
 
+## The code from the video
+
+The code exactly as it was filmed is kept under the tag `video-v1`:
+
+```bash
+git checkout video-v1   # the code as filmed
+git checkout main       # back to the current version
+```
+
+That version can also be [read on GitHub](https://github.com/TheUseCaseEngineer/aws-realtime-fraud-detection/tree/video-v1), without cloning.
+
+To run the project, stay on `main`. Both versions build the same architecture,
+the same models and the same AWS resources. What changed after the video makes
+a fresh clone work and completes the instructions:
+
+- `make setup` installs `kaggle` and `build`, which `make data.download` and
+  `make glue.deploy` call. Before, both had to be installed by hand.
+- The settings files have examples to copy:
+  `devops/infra/dev/dev.tfvars.example` is new, and `.env.example` lists the
+  three bucket variables that `make env.sync` fills in.
+- The quick start has the steps it lacked: copying the settings files,
+  starting the Glue job and sending the simulated transactions.
+- The README warns against *Run All* in the notebooks, says what to do before
+  `make tf.destroy`, and has two more rows under Troubleshooting.
+- The error message of the API and the comments of the Terraform and Python
+  files that were in French are in English. One comment is corrected: with
+  `TRIM_HORIZON`, the Glue job reads the stream from its oldest record, not
+  from the latest.
+- Security updates raised eleven dependencies locked in `uv.lock`.
+
+[Every line that changed since the video](https://github.com/TheUseCaseEngineer/aws-realtime-fraud-detection/compare/video-v1...main)
+
+---
+
 ## Roadmap
 
 - [ ] CI/CD with GitHub Actions (lint, test, Terraform plan)
